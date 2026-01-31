@@ -1,0 +1,137 @@
+---
+const projects = [
+  {
+    title: "Rizing Rivers Fishing Co.",
+    category: "Shopify Development",
+    description: "Complete e-commerce solution with wholesale pricing, affiliate program (7% commission via UpPromote), Zoho inventory integration, and multi-tier customer pricing system.",
+    tech: ["Shopify", "Liquid", "UpPromote", "Zoho", "Custom Integrations"],
+    highlights: ["Wholesale & Retail System", "Affiliate Program", "Inventory Sync"],
+    image: "/projects/rizing-rivers.jpg",
+    color: "from-emerald-500/20 to-teal-500/20",
+    status: "Live"
+  },
+  {
+    title: "Hsaiiae LED Therapy",
+    category: "Shopify + Automation",
+    description: "Premium LED light therapy mask e-commerce site with multi-step warranty registration popup, email automation system, and CRO-optimized landing pages.",
+    tech: ["Shopify", "Liquid", "Email Automation", "Custom Popups"],
+    highlights: ["Warranty System", "Email Flows", "CRO Optimization"],
+    image: "/projects/hsaiiae.jpg",
+    color: "from-purple-500/20 to-pink-500/20",
+    status: "Live"
+  },
+  {
+    title: "E-Bike B2B Demo Store",
+    category: "GoHighLevel Build",
+    description: "Demo e-bike store website built on GoHighLevel for B2B consultant, showcasing marketing systems and automation capabilities for local e-bike shops.",
+    tech: ["GoHighLevel", "Landing Pages", "Marketing Automation"],
+    highlights: ["B2B Platform", "Marketing Demo", "Lead Generation"],
+    image: "/projects/ebike.jpg",
+    color: "from-orange-500/20 to-amber-500/20",
+    status: "In Progress"
+  },
+  {
+    title: "Multi-Vendor Marketplace",
+    category: "CS-Cart Development",
+    description: "Comprehensive multi-vendor marketplace built on CS-Cart platform, enabling multiple sellers with unified storefront and advanced vendor management.",
+    tech: ["CS-Cart", "Multi-Vendor", "Custom Development"],
+    highlights: ["Vendor Portal", "Commission System", "Scalable"],
+    image: "/projects/marketplace.jpg",
+    color: "from-blue-500/20 to-cyan-500/20",
+    status: "In Development"
+  }
+];
+---
+
+<section id="projects" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-accent-primary/10 border border-accent-primary/20 text-accent-primary text-sm font-medium mb-4">
+        Portfolio
+      </span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+        Featured Projects
+      </h2>
+      <p class="text-text-secondary text-lg max-w-2xl mx-auto">
+        E-commerce solutions that drive real business results
+      </p>
+    </div>
+    
+    <!-- Projects grid -->
+    <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+      {projects.map((project, index) => (
+        <article 
+          class="group relative bg-dark-800/50 rounded-2xl border border-white/5 overflow-hidden hover:border-accent-primary/30 transition-all duration-500"
+        >
+          <!-- Gradient background -->
+          <div class={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+          
+          <!-- Content -->
+          <div class="relative p-6 lg:p-8">
+            <!-- Header -->
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <span class="text-accent-primary text-sm font-medium">{project.category}</span>
+                <h3 class="font-display text-xl lg:text-2xl font-semibold mt-1 group-hover:text-accent-primary transition-colors">
+                  {project.title}
+                </h3>
+              </div>
+              <span class={`px-3 py-1 rounded-full text-xs font-medium ${
+                project.status === 'Live' 
+                  ? 'bg-accent-primary/20 text-accent-primary' 
+                  : 'bg-amber-500/20 text-amber-400'
+              }`}>
+                {project.status}
+              </span>
+            </div>
+            
+            <!-- Description -->
+            <p class="text-text-secondary mb-6 leading-relaxed">
+              {project.description}
+            </p>
+            
+            <!-- Highlights -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              {project.highlights.map((highlight) => (
+                <span class="px-3 py-1 rounded-lg bg-dark-700/50 border border-white/5 text-text-muted text-sm">
+                  {highlight}
+                </span>
+              ))}
+            </div>
+            
+            <!-- Tech stack -->
+            <div class="pt-4 border-t border-white/5">
+              <div class="flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <span class="text-text-muted text-xs font-mono">{t}</span>
+                ))}
+              </div>
+            </div>
+            
+            <!-- Hover arrow -->
+            <div class="absolute bottom-6 right-6 w-10 h-10 rounded-full bg-accent-primary/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0">
+              <svg class="w-5 h-5 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    
+    <!-- More projects CTA -->
+    <div class="text-center mt-12">
+      <p class="text-text-muted mb-4">More projects coming soon</p>
+      <a 
+        href="#contact"
+        class="inline-flex items-center gap-2 text-accent-primary hover:underline font-medium"
+      >
+        Have a project in mind? Let's talk
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
